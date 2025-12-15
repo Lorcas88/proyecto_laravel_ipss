@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --background-image-dots-darker: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.22676 0C1.91374 0 2.45351 0.539773 2.45351 1.22676C2.45351 1.91374 1.91374 2.45351 1.22676 2.45351C0.539773 2.45351 0 1.91374 0 1.22676C0 0.539773 0.539773 0 1.22676 0Z' fill='rgba(0,0,0,0.07)'/%3E%3C/svg%3E");
+
+    --background-image-dots-lighter: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.22676 0C1.91374 0 2.45351 0.539773 2.45351 1.22676C2.45351 1.91374 1.91374 2.45351 1.22676 2.45351C0.539773 2.45351 0 1.91374 0 1.22676C0 0.539773 0.539773 0 1.22676 0Z' fill='rgba(255,255,255,0.07)'/%3E%3C/svg%3E");
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before {
+        box-sizing: border-box;
+        border-width: 0;
+        border-style: solid;
+        border-color: #e5e7eb;
+    }
+
+    ::after,
+    ::before {
+        --tw-content: "";
+    }
+
+    html {
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+        -moz-tab-size: 4;
+        tab-size: 4;
+        font-family: Figtree, sans-serif;
+        font-feature-settings: normal;
+    }
+
+    body {
+        margin: 0;
+        line-height: inherit;
+    }
+
+    main {
+        @apply relative flex justify-center items-center min-h-screen bg-dots-darker bg-center bg-gray-100 dark:bg-dots-lighter dark:bg-gray-900 selection:bg-red-500 selection:text-white;
+    }
+
+    label {
+        @apply block text-gray-500 dark:text-gray-400 text-sm leading-relaxed group-focus-within:text-white;
+    }
+
+    input,
+    textarea,
+    select {
+        @apply w-full border border-gray-300 dark:border-gray-700 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-600 bg-gray-50 dark:bg-[#222] text-sm leading-relaxed text-gray-500 dark:text-gray-400;
+    }
+}
+
+@layer components {
+    .primary-button {
+        @apply inline-block bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-md shadow-md transition-transform transform hover:scale-105;
+    }
+    .secondary-button {
+        @apply inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-md shadow-md transition-transform transform hover:scale-105;
+    }
+}
+
+@layer utilities {
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Firefox */
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+
+    select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+
+        background-image: url("data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' fill='%23364153' viewBox='0 0 20 20'><path d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 0 1 1.08 1.04l-4.25 4.25a.75.75 0 0 1-1.06 0L5.21 8.27a.75.75 0 0 1 .02-1.06z'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 1rem center; /* ← esto respeta tu padding */
+        background-size: 1rem;
+        padding-right: 2.5rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        select {
+            background-image: url("data:image/svg+xml;charset=UTF-8,<svg xmlns='http://www.w3.org/2000/svg' fill='%23d1d5dc' viewBox='0 0 20 20'><path d='M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 0 1 1.08 1.04l-4.25 4.25a.75.75 0 0 1-1.06 0L5.21 8.27a.75.75 0 0 1 .02-1.06z'/></svg>");
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+        input[type="date"]::-moz-calendar-picker-indicator {
+            filter: invert(1);
+        }
+    }
+}
+
+@utility bg-dots-darker {
+    background-image: var(--background-image-dots-darker);
+}
+
+@utility bg-dots-lighter {
+    background-image: var(--background-image-dots-lighter);
+}
